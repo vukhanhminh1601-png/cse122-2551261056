@@ -5,12 +5,14 @@
 :root {
     --primary: #1668C1;
     --primary-hover: #0f4f96;
+    --bar-bg: #1668C1;
     --bg-page: #E8EDF2;
     --bg-sidebar: #F4F7FB;
     --surface: #FFFFFF;
     --border: #DCE3EC;
     --border-light: #EAEAEA;
     --text-main: #222222;
+    --text-light: #FFFFFF;
     --text-muted: #667085;
 }
 
@@ -108,8 +110,8 @@ body {
 .thanh-chuyen-muc {
     margin: 0 0 12px;
     padding: 7px 12px;
-    background-color: var(--primary);
-    color: #FFFFFF;
+    background-color: var(--bar-bg);
+    color: var(--text-light);
     font-size: 15px;
     font-weight: 700;
     border-radius: 2px;
@@ -167,6 +169,15 @@ body {
 .ve-dau-trang:hover {
     color: var(--primary-hover);
     text-decoration: underline;
+}
+
+.chan-trang {
+    padding: 12px 24px;
+    border-top: 1px solid var(--border);
+    background-color: var(--bg-sidebar);
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
 }
 
 @media (max-width: 720px) {
