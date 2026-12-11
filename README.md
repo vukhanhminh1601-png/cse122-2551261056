@@ -13,6 +13,7 @@ Kho lưu trữ các bài tập thực hành học phần **Thiết kế Web (CSE
 | `ex05/` | Bài 05: Trang giới thiệu Công ty Hoa tươi Nhân Ái |
 | `ex06/` | Bài 06: Bảng danh sách “Các món ngon Hà Nội” |
 | `ex07/` | Bài 07: Trang chương trình khuyến mãi dầu gội Double Rich |
+| `ex08/` | Bài 08: Cổng thông tin chuyên mục “Ai? Cái gì? Ở đâu?” |
 
 ## Project Structure
 
