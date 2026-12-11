@@ -76,6 +76,10 @@ npm run serve
 
 ![Các món ngon Hà Nội — Bài 06](ex06/images/Bat.gif)
 
+![Double Rich — Bài 07](ex07/images/DoubleRich.jpg)
+
+![Cổng thông tin chuyên mục — Bài 08](ex08/images/traucau.jpg)
+
 ## Author / Contact
 
 - **Author:** Vũ Khánh Minh
