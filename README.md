@@ -74,6 +74,8 @@ npm run serve
 
 ![Hoa tươi Nhân Ái — Bài 05](ex05/images/Rose.gif)
 
+![Các món ngon Hà Nội — Bài 06](ex06/images/Bat.gif)
+
 ## Author / Contact
 
 - **Author:** Vũ Khánh Minh
