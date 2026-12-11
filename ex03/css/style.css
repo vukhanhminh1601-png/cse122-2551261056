@@ -117,3 +117,17 @@ p.than-bai::first-letter {
         margin: 0 0 16px 0;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-sky: #0e2433;
+        --bg-sea: #06141f;
+        --primary: #6bc4f0;
+        --sapo-bg: #123c57;
+        --surface: #1e2a33;
+        --text-main: #eaeaea;
+        --text-light: #ffffff;
+        --text-muted: #a8bac7;
+        --footer-text: rgba(234, 234, 234, 0.85);
+    }
+}
