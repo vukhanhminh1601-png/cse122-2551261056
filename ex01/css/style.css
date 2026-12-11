@@ -103,3 +103,15 @@ hr {
         width: 70%;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #181a1f;
+        --bg-frame: #23262e;
+        --border-frame: #4b5263;
+        --bg-title: #4a2333;
+        --color-red: #ff7b8a;
+        --color-blue: #8ab4f8;
+        --color-muted: #a0a8b8;
+    }
+}
