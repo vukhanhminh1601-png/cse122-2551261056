@@ -17,13 +17,19 @@ Kho lưu trữ các bài tập thực hành học phần **Thiết kế Web (CSE
 
 ## Project Structure
 
-Mỗi bài tập được tổ chức theo cấu trúc thống nhất:
+Mỗi bài tập được tổ chức theo cấu trúc thống nhất (`ex01/` chỉ gồm `index.html` và `css/style.css` do không dùng ảnh ngoài; các bài `ex02/`–`ex08/` có thêm `images/`):
 
 ```text
 cse122-2551261056/
+├── .editorconfig
 ├── .gitignore
+├── package.json
 ├── README.md
-└── exNN/
+├── ex01/
+│   ├── index.html
+│   └── css/
+│       └── style.css
+└── exNN/ (ex02–ex08)
     ├── index.html
     ├── css/
     │   └── style.css
@@ -42,6 +48,12 @@ cd cse122-2551261056
 ## Usage
 
 - Mở trực tiếp tệp `exNN/index.html` (ví dụ `ex01/index.html`) bằng trình duyệt web bất kỳ.
+- Hoặc chạy máy chủ cục bộ bằng lệnh:
+
+```bash
+npm run serve
+```
+
 - Hoặc mở thư mục dự án trong VS Code và khởi chạy bằng tiện ích **Live Server**.
 
 ## Author / Contact
