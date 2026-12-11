@@ -6,10 +6,12 @@
     --bg-sky: #7ec8e3;
     --bg-sea: #0a5c8a;
     --primary: #0b3d5c;
-    --surface: rgba(255, 255, 255, 0.95);
+    --sapo-bg: #0b3d5c;
+    --surface: #ffffff;
     --text-main: #222222;
     --text-light: #ffffff;
     --text-muted: #555555;
+    --footer-text: rgba(255, 255, 255, 0.9);
 }
 
 body {
@@ -26,7 +28,8 @@ body {
 main {
     width: 100%;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
 }
 
 .bai-viet {
@@ -48,7 +51,7 @@ h1 {
 }
 
 .sapo {
-    background-color: var(--primary);
+    background-color: var(--sapo-bg);
     color: var(--text-light);
     font-style: italic;
     padding: 14px 18px;
@@ -59,7 +62,8 @@ h1 {
 }
 
 .anh-noi {
-    width: 280px;
+    width: clamp(200px, 36%, 280px);
+    max-width: 100%;
     height: auto;
     float: right;
     margin: 0 0 14px 20px;
@@ -85,18 +89,15 @@ p.than-bai::first-letter {
     font-weight: bold;
     float: left;
     line-height: 0.85;
-    padding: 0.1em 0.15em 0 0;
-    margin-right: 6px;
+    padding: 0.1rem 0.4rem 0 0;
+    margin-right: 4px;
 }
 
-.nguon-tin {
-    clear: both;
-    margin-top: 20px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(11, 61, 92, 0.15);
+.chan-trang {
+    margin-top: 14px;
     font-size: 13px;
-    color: var(--text-muted);
-    text-align: right;
+    color: var(--footer-text);
+    text-align: center;
 }
 
 @media (max-width: 600px) {
