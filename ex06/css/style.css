@@ -117,3 +117,16 @@ tbody tr:nth-child(even) {
         margin: 0 auto;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #1c1915;
+        --brand-orange: #e66a22;
+        --surface: #27221c;
+        --row-even: #302921;
+        --border-row: #443b30;
+        --text-main: #f0e8dc;
+        --text-light: #ffffff;
+        --text-muted: #b0a392;
+    }
+}
