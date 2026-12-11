@@ -1,0 +1,15 @@
+{
+  "name": "cse122-2551261056",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web Design (CSE122) HTML5 & CSS3 exercises repository",
+  "scripts": {
+    "serve": "npx live-server ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vukhanhminh1601-png/cse122-2551261056.git"
+  },
+  "author": "Vũ Khánh Minh (2551261056)",
+  "license": "MIT"
+}
