@@ -129,3 +129,14 @@ strong {
         font-size: 0.9rem;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #5ba4f5;
+        --accent: #ff6b6b;
+        --bg-page: #181a1f;
+        --text-main: #e6e8ec;
+        --text-light: #ffffff;
+        --text-muted: #9aa3b2;
+    }
+}
