@@ -3,20 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E65100">
+    <meta name="description" content="Bảng danh sách 8 món ngon Hà Nội truyền thống kèm ảnh minh họa ẩm thực.">
+    <meta property="og:title" content="Các món ngon Hà Nội">
+    <meta property="og:description" content="Danh sách 8 món ngon Hà Nội: Bánh cuốn Thanh Trì, Xôi Hà Nội, Chả cá Lã Vọng, Cháo Cóc, Bánh Gai Ninh Giang, Bún Thang Hà Nội, Canh Lằng, Vịt quay Lạng Sơn.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/Bat.gif">
     <title>Các món ngon Hà Nội</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23E65100'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='32' fill='%23ffffff'%3EHN%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <main class="trang-mon-ngon">
-        <h1>Các món ngon Hà Nội</h1>
+        <header>
+            <h1>Các món ngon Hà Nội</h1>
+        </header>
 
         <div class="bo-cuc">
-            <div class="cot-anh">
-                <img class="anh-minh-hoa" src="images/Bat.gif" alt="Minh họa các món ngon Hà Nội">
-            </div>
+            <figure class="cot-anh">
+                <img class="anh-minh-hoa" src="images/Bat.gif" alt="Minh họa các món ngon Hà Nội" width="230" height="202" decoding="async">
+                <figcaption class="chu-thich-anh">Ẩm thực Hà Nội</figcaption>
+            </figure>
 
             <div class="cot-bang">
-                <table>
+                <table aria-label="Danh sách 8 món ngon Hà Nội">
                     <thead>
                         <tr>
                             <th class="cot-stt" scope="col">STT</th>
@@ -60,6 +70,8 @@
                 </table>
             </div>
         </div>
+
+        <footer class="chan-trang">Các món ngon Hà Nội — CSE122</footer>
     </main>
 </body>
 </html>
