@@ -105,3 +105,15 @@ figure.cot-trai {
         margin: 0 auto;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --brand-pink: #f06292;
+        --label-bg: #5c2436;
+        --label-text: #ffe4ec;
+        --link-blue: #8ab4f8;
+        --bg-page: #181a1f;
+        --text-main: #eaeaea;
+        --text-muted: #a6adb8;
+    }
+}
