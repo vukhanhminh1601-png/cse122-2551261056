@@ -2,12 +2,32 @@
     box-sizing: border-box;
 }
 
+:root {
+    --primary: #1565C0;
+    --accent: #C62828;
+    --bg-page: #ffffff;
+    --text-main: #222222;
+    --text-light: #ffffff;
+    --text-muted: #666666;
+}
+
 body {
     margin: 0;
     padding: 24px;
-    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text-main);
     font-family: "Times New Roman", Times, serif;
-    background: #fff;
+    background-color: var(--bg-page);
+}
+
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .bai-viet {
@@ -17,7 +37,7 @@ body {
 
 h1 {
     margin: 0 0 18px;
-    color: #1565C0;
+    color: var(--primary);
     text-align: center;
     text-transform: uppercase;
     font-size: 1.75rem;
@@ -33,10 +53,16 @@ h1 span {
 .anh-banner {
     display: block;
     width: 100%;
+    height: auto;
     max-height: 280px;
-    margin: 0 0 16px;
+    margin: 16px 0;
     border-radius: 8px;
     object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.anh-banner:hover {
+    transform: scale(1.02);
 }
 
 p {
@@ -48,9 +74,10 @@ p {
 
 p::first-letter {
     float: left;
-    padding: 0 0.5rem 0 0;
-    color: #C62828;
-    font-size: 3.1rem;
+    padding: 0.1rem 0.35rem 0 0;
+    margin-right: 4px;
+    color: var(--accent);
+    font-size: 3rem;
     font-weight: bold;
     line-height: 0.85;
 }
@@ -58,8 +85,8 @@ p::first-letter {
 h2 {
     margin: 4px 0 16px;
     padding: 4px 14px;
-    color: #fff;
-    background: #1565C0;
+    color: var(--text-light);
+    background-color: var(--primary);
     font-size: 0.95rem;
     font-weight: normal;
     line-height: 1.4;
@@ -68,6 +95,13 @@ h2 {
 
 strong {
     font-weight: bold;
+}
+
+.chan-trang {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-align: center;
 }
 
 @media (max-width: 520px) {
