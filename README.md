@@ -70,6 +70,8 @@ npm run serve
 
 ![Vịnh Hạ Long — Bài 03](ex03/images/vinh-ha-long.jpg)
 
+![Đà Nẵng bên sông Hàn — Bài 04](ex04/images/da-nang.jpg)
+
 ## Author / Contact
 
 - **Author:** Vũ Khánh Minh
