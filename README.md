@@ -56,6 +56,20 @@ npm run serve
 
 - Hoặc mở thư mục dự án trong VS Code và khởi chạy bằng tiện ích **Live Server**.
 
+## Demo & Preview
+
+- **GitHub Pages (khi bật Pages trên nhánh `main`):**
+  - Bài 01: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex01/
+  - Bài 02: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex02/
+  - Bài 03: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex03/
+  - Bài 04: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex04/
+  - Bài 05: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex05/
+  - Bài 06: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex06/
+  - Bài 07: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex07/
+  - Bài 08: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex08/
+
+![Vịnh Hạ Long — Bài 03](ex03/images/vinh-ha-long.jpg)
+
 ## Author / Contact
 
 - **Author:** Vũ Khánh Minh
