@@ -211,3 +211,19 @@ body {
         max-width: 220px;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #5aa9f5;
+        --primary-hover: #82bff8;
+        --bar-bg: #14539a;
+        --bg-page: #12161c;
+        --bg-sidebar: #1a212b;
+        --surface: #1e2631;
+        --border: #2f3b4a;
+        --border-light: #2a3442;
+        --text-main: #e6ebf2;
+        --text-light: #ffffff;
+        --text-muted: #9aa6b8;
+    }
+}
