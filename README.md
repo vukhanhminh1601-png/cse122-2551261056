@@ -72,6 +72,8 @@ npm run serve
 
 ![Đà Nẵng bên sông Hàn — Bài 04](ex04/images/da-nang.jpg)
 
+![Hoa tươi Nhân Ái — Bài 05](ex05/images/Rose.gif)
+
 ## Author / Contact
 
 - **Author:** Vũ Khánh Minh
