@@ -3,9 +3,9 @@
 }
 
 :root {
+    --brand-blue: #1668C1;
     --primary: #1668C1;
     --primary-hover: #0f4f96;
-    --bar-bg: #1668C1;
     --bg-page: #E8EDF2;
     --bg-sidebar: #F4F7FB;
     --surface: #FFFFFF;
@@ -39,7 +39,7 @@ body {
 
 .dau-trang {
     padding: 16px 24px;
-    border-bottom: 2px solid var(--primary);
+    border-bottom: 2px solid var(--brand-blue);
 }
 
 .dau-trang h1 {
@@ -110,7 +110,7 @@ body {
 .thanh-chuyen-muc {
     margin: 0 0 12px;
     padding: 7px 12px;
-    background-color: var(--bar-bg);
+    background-color: var(--brand-blue);
     color: var(--text-light);
     font-size: 15px;
     font-weight: 700;
@@ -150,9 +150,15 @@ body {
 
 .anh-bai-viet {
     display: block;
-    width: 140px;
+    width: 100%;
+    max-width: 140px;
     height: auto;
     border-radius: 4px;
+    transition: transform 0.25s ease;
+}
+
+.anh-bai-viet:hover {
+    transform: scale(1.02);
 }
 
 .cuoi-chuyen-muc {
@@ -214,9 +220,9 @@ body {
 
 @media (prefers-color-scheme: dark) {
     :root {
+        --brand-blue: #1668C1;
         --primary: #5aa9f5;
         --primary-hover: #82bff8;
-        --bar-bg: #14539a;
         --bg-page: #12161c;
         --bg-sidebar: #1a212b;
         --surface: #1e2631;
