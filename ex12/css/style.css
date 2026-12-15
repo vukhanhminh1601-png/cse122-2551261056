@@ -16,6 +16,7 @@
     --text-main: #1e293b;
     --text-light: #ffffff;
     --text-muted: #64748b;
+    --error-text: var(--brand-red);
 }
 
 body {
@@ -113,7 +114,7 @@ main {
     padding: 14px 12px;
     display: flex;
     gap: 10px;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
 }
 
@@ -169,11 +170,16 @@ main {
     transform: translateY(-1px);
 }
 
+.nut-in:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 2px;
+}
+
 .thong-bao-loi {
     margin: 10px 0 0;
     min-height: 18px;
     font-size: 13px;
-    color: var(--brand-red);
+    color: var(--error-text);
     text-align: center;
     font-weight: 500;
 }
@@ -206,6 +212,7 @@ main {
 
 @media (prefers-color-scheme: dark) {
     :root {
+        color-scheme: dark;
         --brand-red: #C62828;
         --brand-blue: #1565C0;
         --bg-page: #0f172a;
@@ -216,5 +223,29 @@ main {
         --input-border: #475569;
         --text-main: #e2e8f0;
         --text-muted: #94a3b8;
+        --error-text: #fca5a5;
+    }
+
+    body {
+        background-image: none;
+    }
+
+    .chao {
+        background-color: var(--card-bg);
+        border-radius: 999px;
+        padding: 6px 16px;
+        width: fit-content;
+        margin: 16px auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o-nhap input,
+    .nut-in {
+        transition: none;
+    }
+
+    .nut-in:hover {
+        transform: none;
     }
 }
