@@ -1,0 +1,220 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --brand-red: #C62828;
+    --brand-blue: #1565C0;
+    --btn-bg: #4f6478;
+    --btn-hover: #3e5061;
+    --bg-page: #f3f5f8;
+    --frame-bg: rgba(255, 255, 255, 0.94);
+    --card-bg: #FFFFFF;
+    --card-border: #cccccc;
+    --input-bg: #ffffff;
+    --input-border: #cbd5e1;
+    --text-main: #1e293b;
+    --text-light: #ffffff;
+    --text-muted: #64748b;
+}
+
+body {
+    margin: 0;
+    padding: 32px 16px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-page) url("../images/Nen.gif") repeat;
+    color: var(--text-main);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.khung-bai {
+    width: min(100%, 420px);
+    background-color: var(--frame-bg);
+    border-radius: 10px;
+    padding: 24px 22px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+}
+
+.to-lich {
+    border: 1px solid var(--card-border);
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px 16px;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.nam {
+    color: var(--brand-red);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.thang {
+    color: var(--brand-blue);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.ngay {
+    color: var(--brand-red);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 4px 0;
+}
+
+.thu {
+    color: var(--brand-blue);
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+.chao {
+    color: var(--brand-red);
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 600;
+    text-align: center;
+    margin: 16px 0;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#form-lich {
+    border: 2px solid var(--brand-blue);
+    border-radius: 8px;
+    padding: 14px 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.o-nhap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.o-nhap label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.o-nhap input {
+    width: 100%;
+    padding: 7px 6px;
+    border: 1px solid var(--input-border);
+    border-radius: 5px;
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    font: inherit;
+    text-align: center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.o-nhap input:focus {
+    outline: none;
+    border-color: var(--brand-blue);
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.18);
+}
+
+.nut-in {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--btn-bg);
+    color: var(--text-light);
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nut-in:hover {
+    background-color: var(--btn-hover);
+    transform: translateY(-1px);
+}
+
+.thong-bao-loi {
+    margin: 10px 0 0;
+    min-height: 18px;
+    font-size: 13px;
+    color: var(--brand-red);
+    text-align: center;
+    font-weight: 500;
+}
+
+.chan-trang {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+@media (max-width: 440px) {
+    .khung-bai {
+        padding: 18px 16px;
+    }
+
+    #form-lich {
+        flex-wrap: wrap;
+    }
+
+    .o-nhap {
+        flex: 1 1 70px;
+    }
+
+    .nut-in {
+        width: 100%;
+        padding: 10px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --brand-red: #C62828;
+        --brand-blue: #1565C0;
+        --bg-page: #0f172a;
+        --frame-bg: rgba(30, 41, 59, 0.94);
+        --card-bg: #f8fafc;
+        --card-border: #334155;
+        --input-bg: #0f172a;
+        --input-border: #475569;
+        --text-main: #e2e8f0;
+        --text-muted: #94a3b8;
+    }
+}
