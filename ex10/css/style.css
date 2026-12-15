@@ -173,6 +173,13 @@ main {
     transform: translateY(-1px);
 }
 
+.dong-dong-y input[type="checkbox"]:focus-visible,
+.nut-gui:focus-visible,
+.nut-nhap-lai:focus-visible {
+    outline: 2px solid var(--brand-teal);
+    outline-offset: 2px;
+}
+
 .chan-trang {
     margin-top: 14px;
     font-size: 13px;
@@ -196,6 +203,7 @@ main {
 
 @media (prefers-color-scheme: dark) {
     :root {
+        color-scheme: dark;
         --brand-teal: #0f766e;
         --brand-teal-hover: #0d5e58;
         --btn-reset-bg: #2d3748;
@@ -207,5 +215,20 @@ main {
         --border-input: #334155;
         --text-main: #e6ebf2;
         --text-muted: #94a3b8;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .truong-nhap input,
+    .truong-nhap select,
+    .truong-nhap textarea,
+    .nut-gui,
+    .nut-nhap-lai {
+        transition: none;
+    }
+
+    .nut-gui:hover,
+    .nut-nhap-lai:hover {
+        transform: none;
     }
 }
