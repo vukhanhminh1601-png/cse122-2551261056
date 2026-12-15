@@ -142,8 +142,8 @@ header h1 {
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --brand-red: #e53953;
-        --sub-bg: #3b1c24;
+        --brand-red: #C8102E;
+        --sub-bg: #f7d7de;
         --bg-page: #14161a;
         --surface: #1f232b;
         --divider: #353c47;
