@@ -105,3 +105,14 @@ img.anh-noi {
         margin: 0 auto 16px;
     }
 }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --brand-gold-start: #C9A227;
+        --brand-gold-end: #A8861B;
+        --bg-page: #11161d;
+        --text-muted: #94a3b8;
+        --shadow-banner: rgba(0, 0, 0, 0.45);
+    }
+}
