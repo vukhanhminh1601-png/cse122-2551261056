@@ -17,10 +17,11 @@ Kho lưu trữ các bài tập thực hành học phần **Thiết kế Web (CSE
 | `ex09/` | Bài 09: Trang Hồ sơ cá nhân trực tuyến (CV Online) |
 | `ex10/` | Bài 10: Trang Biểu mẫu liên hệ khách hàng (HTML5 Form) |
 | `ex11/` | Bài 11: Thư viện ảnh danh thắng Việt Nam (figure / figcaption) |
+| `ex12/` | Bài 12: Ứng dụng In lịch tờ theo Ngày – Tháng – Năm |
 
 ## Project Structure
 
-Mỗi bài tập được tổ chức theo cấu trúc thống nhất (`ex01/`, `ex09/`, `ex10/` chỉ gồm `index.html` và `css/style.css` do không dùng ảnh ngoài; các bài `ex02/`–`ex08/`, `ex11/` có thêm `images/`):
+Mỗi bài tập được tổ chức theo cấu trúc thống nhất (`ex01/`, `ex09/`, `ex10/` chỉ gồm `index.html` và `css/style.css` do không dùng ảnh ngoài; `ex02/`–`ex08/`, `ex11/` có thêm `images/`; các bài JavaScript từ `ex12/` có thêm `js/script.js`):
 
 ```text
 cse122-2551261056/
@@ -32,10 +33,17 @@ cse122-2551261056/
 │   ├── index.html
 │   └── css/
 │       └── style.css
-└── exNN/ (ex02–ex08, ex11)
+├── exNN/ (ex02–ex08, ex11)
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   └── images/
+└── ex12/
     ├── index.html
     ├── css/
     │   └── style.css
+    ├── js/
+    │   └── script.js
     └── images/
 ```
 
@@ -73,6 +81,7 @@ npm run serve
   - Bài 09: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex09/
   - Bài 10: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex10/
   - Bài 11: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex11/
+  - Bài 12: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex12/
 
 ![Vịnh Hạ Long — Bài 03](ex03/images/vinh-ha-long.jpg)
 
