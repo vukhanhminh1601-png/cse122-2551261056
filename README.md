@@ -7,7 +7,7 @@ Kho lưu trữ các bài tập thực hành học phần **Thiết kế Web (CSE
 | Thư mục | Nội dung |
 | :--- | :--- |
 | `ex01/` | Bài 01: Trang thơ “Bốn mùa” |
-| `ex02/` | Bài 02: Hành trình Trung Hoa |
+| `ex02/` | Bài 02: Quảng cáo tour du lịch “Hành trình Trung Hoa” |
 | `ex03/` | Bài 03: Vịnh Hạ Long – Kỳ quan thiên nhiên thế giới |
 | `ex04/` | Bài 04: Đà Nẵng – Thành phố đáng sống |
 | `ex05/` | Bài 05: Trang giới thiệu Công ty Hoa tươi Nhân Ái |
@@ -82,6 +82,8 @@ npm run serve
   - Bài 10: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex10/
   - Bài 11: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex11/
   - Bài 12: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex12/
+
+![Vạn Lý Trường Thành — Bài 02](ex02/images/greatwall.jpg)
 
 ![Vịnh Hạ Long — Bài 03](ex03/images/vinh-ha-long.jpg)
 
