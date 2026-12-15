@@ -1,0 +1,211 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --brand-teal: #0f766e;
+    --brand-teal-hover: #0d5e58;
+    --btn-reset-bg: #e2e8f0;
+    --btn-reset-hover: #cbd5e1;
+    --btn-reset-text: #1e293b;
+    --bg-page: #edf2f7;
+    --surface: #ffffff;
+    --input-bg: #ffffff;
+    --border-input: #cbd5e1;
+    --text-main: #1e293b;
+    --text-light: #ffffff;
+    --text-muted: #64748b;
+}
+
+body {
+    margin: 0;
+    padding: 32px 16px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.the-form {
+    width: min(100%, 660px);
+    background-color: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.the-form header {
+    background-color: var(--brand-teal);
+    color: var(--text-light);
+    padding: 20px 26px;
+}
+
+.the-form header h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.the-form header p {
+    margin: 0;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.noi-dung-form {
+    padding: 24px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dong-2-cot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.truong-nhap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.truong-nhap label {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--text-main);
+}
+
+.truong-nhap input,
+.truong-nhap select,
+.truong-nhap textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-input);
+    border-radius: 6px;
+    background-color: var(--input-bg);
+    color: var(--text-main);
+    font: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.truong-nhap textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+.truong-nhap input:focus,
+.truong-nhap select:focus,
+.truong-nhap textarea:focus {
+    outline: none;
+    border-color: var(--brand-teal);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
+}
+
+.dong-dong-y {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dong-dong-y input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--brand-teal);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.dong-dong-y label {
+    font-size: 13.5px;
+    cursor: pointer;
+}
+
+.nhom-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.nut-gui,
+.nut-nhap-lai {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nut-gui {
+    background-color: var(--brand-teal);
+    color: var(--text-light);
+}
+
+.nut-gui:hover {
+    background-color: var(--brand-teal-hover);
+    transform: translateY(-1px);
+}
+
+.nut-nhap-lai {
+    background-color: var(--btn-reset-bg);
+    color: var(--btn-reset-text);
+}
+
+.nut-nhap-lai:hover {
+    background-color: var(--btn-reset-hover);
+    transform: translateY(-1px);
+}
+
+.chan-trang {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+@media (max-width: 580px) {
+    .dong-2-cot {
+        grid-template-columns: 1fr;
+    }
+
+    .the-form header {
+        padding: 18px 20px;
+    }
+
+    .noi-dung-form {
+        padding: 20px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --brand-teal: #0f766e;
+        --brand-teal-hover: #0d5e58;
+        --btn-reset-bg: #2d3748;
+        --btn-reset-hover: #3b475c;
+        --btn-reset-text: #e2e8f0;
+        --bg-page: #11161d;
+        --surface: #1b222c;
+        --input-bg: #141a22;
+        --border-input: #334155;
+        --text-main: #e6ebf2;
+        --text-muted: #94a3b8;
+    }
+}
