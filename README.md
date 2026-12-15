@@ -15,10 +15,11 @@ Kho lưu trữ các bài tập thực hành học phần **Thiết kế Web (CSE
 | `ex07/` | Bài 07: Trang chương trình khuyến mãi dầu gội Double Rich |
 | `ex08/` | Bài 08: Cổng thông tin chuyên mục “Ai? Cái gì? Ở đâu?” |
 | `ex09/` | Bài 09: Trang Hồ sơ cá nhân trực tuyến (CV Online) |
+| `ex10/` | Bài 10: Trang Biểu mẫu liên hệ khách hàng (HTML5 Form) |
 
 ## Project Structure
 
-Mỗi bài tập được tổ chức theo cấu trúc thống nhất (`ex01/`, `ex09/` chỉ gồm `index.html` và `css/style.css` do không dùng ảnh ngoài; các bài `ex02/`–`ex08/` có thêm `images/`):
+Mỗi bài tập được tổ chức theo cấu trúc thống nhất (`ex01/`, `ex09/`, `ex10/` chỉ gồm `index.html` và `css/style.css` do không dùng ảnh ngoài; các bài `ex02/`–`ex08/` có thêm `images/`):
 
 ```text
 cse122-2551261056/
@@ -26,7 +27,7 @@ cse122-2551261056/
 ├── .gitignore
 ├── package.json
 ├── README.md
-├── ex01/, ex09/
+├── ex01/, ex09/, ex10/
 │   ├── index.html
 │   └── css/
 │       └── style.css
@@ -69,6 +70,7 @@ npm run serve
   - Bài 07: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex07/
   - Bài 08: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex08/
   - Bài 09: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex09/
+  - Bài 10: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex10/
 
 ![Vịnh Hạ Long — Bài 03](ex03/images/vinh-ha-long.jpg)
 
