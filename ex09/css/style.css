@@ -3,8 +3,10 @@
 }
 
 :root {
-    --primary: #1565C0;
-    --primary-dark: #0d3f7a;
+    --brand-blue: #1565C0;
+    --brand-blue-dark: #0d3f7a;
+    --accent: #1565C0;
+    --avatar-bg: #ffffff;
     --bg-page: #edf2f7;
     --surface: #ffffff;
     --border-heading: #e3ebf5;
@@ -46,7 +48,7 @@ main {
 }
 
 .cot-trai {
-    background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+    background: linear-gradient(180deg, var(--brand-blue), var(--brand-blue-dark));
     color: var(--text-light);
     padding: 34px 24px;
     display: flex;
@@ -62,8 +64,8 @@ main {
     width: 110px;
     height: 110px;
     margin: 0 auto 16px;
-    background-color: #ffffff;
-    color: #1565C0;
+    background-color: var(--avatar-bg);
+    color: var(--brand-blue);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -130,7 +132,7 @@ main {
 .cot-phai h3 {
     margin: 0 0 12px;
     padding-bottom: 6px;
-    color: var(--primary);
+    color: var(--accent);
     font-size: 16px;
     font-weight: 700;
     border-bottom: 2px solid var(--border-heading);
@@ -154,7 +156,7 @@ main {
     padding: 5px 14px;
     border-radius: 999px;
     background-color: var(--chip-bg);
-    color: var(--primary);
+    color: var(--accent);
     font-size: 13px;
     font-weight: 600;
     transition: transform 0.2s ease;
@@ -172,7 +174,7 @@ main {
 }
 
 .lien-ket a {
-    color: var(--primary);
+    color: var(--accent);
     text-decoration: underline;
     font-weight: 500;
 }
@@ -200,17 +202,14 @@ main {
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --primary: #5aa9f5;
-        --primary-dark: #0a2d57;
+        --brand-blue: #1565C0;
+        --brand-blue-dark: #0d3f7a;
+        --accent: #6bb2f7;
         --bg-page: #12161c;
         --surface: #1d242e;
         --border-heading: #2e3b4c;
         --chip-bg: #233447;
         --text-main: #e6ebf2;
         --text-muted: #9aa6b8;
-    }
-
-    .cot-trai {
-        background: linear-gradient(180deg, #1565C0, #0d3f7a);
     }
 }
