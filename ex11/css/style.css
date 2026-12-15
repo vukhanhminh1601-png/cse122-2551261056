@@ -3,6 +3,7 @@
 }
 
 :root {
+    color-scheme: dark;
     --bg-page: #0f172a;
     --card-bg: #1e293b;
     --text-main: #e2e8f0;
@@ -98,5 +99,15 @@ figcaption {
 
     .luoi-anh {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    figure {
+        transition: none;
+    }
+
+    figure:hover {
+        transform: none;
     }
 }
