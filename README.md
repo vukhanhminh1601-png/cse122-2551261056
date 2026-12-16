@@ -18,6 +18,7 @@ Kho lưu trữ các bài tập thực hành học phần **Thiết kế Web (CSE
 | `ex10/` | Bài 10: Trang Biểu mẫu liên hệ khách hàng (HTML5 Form) |
 | `ex11/` | Bài 11: Thư viện ảnh danh thắng Việt Nam (figure / figcaption) |
 | `ex12/` | Bài 12: Ứng dụng In lịch tờ theo Ngày – Tháng – Năm |
+| `ex13/` | Bài 13: Đồng hồ số điện tử thời gian thực (setInterval) |
 
 ## Project Structure
 
@@ -38,7 +39,7 @@ cse122-2551261056/
 │   ├── css/
 │   │   └── style.css
 │   └── images/
-└── ex12/
+└── ex12/, ex13/
     ├── index.html
     ├── css/
     │   └── style.css
@@ -82,10 +83,12 @@ npm run serve
   - Bài 10: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex10/
   - Bài 11: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex11/
   - Bài 12: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex12/
+  - Bài 13: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex13/
 
 - **Bài 10 (`ex10/index.html`):** Biểu mẫu liên hệ khách hàng HTML5 (bố cục lưới 2 cột `.dong-2-cot`, kiểm tra dữ liệu nhập, đầy đủ thuộc tính ARIA, tương phản cao và hỗ trợ Dark Mode — không sử dụng ảnh ngoài).
 - **Bài 11 (`ex11/index.html`):** Thư viện ảnh danh thắng Việt Nam gồm 6 địa danh trình bày bằng `<figure>`/`<figcaption>` trên nền tối `#0f172a`, lưới 3 cột × 2 hàng (`.luoi-anh`), đồng bộ chiều cao ảnh `170px` với `object-fit: cover`.
 - **Bài 12 (`ex12/index.html`):** Ứng dụng In lịch tờ theo Ngày – Tháng – Năm mô phỏng tờ lịch bloc truyền thống (`#C62828`, `#1565C0`), kiểm tra ngày hợp lệ, hiển thị thứ bằng `Intl.DateTimeFormat('vi-VN', { weekday: 'long' })` và cập nhật lời chào theo giờ tự động.
+- **Bài 13 (`ex13/index.html`):** Đồng hồ số điện tử thời gian thực (`hh:mm:ss`) dùng 10 ảnh số LED 7 thanh `00.gif`–`09.gif` và ảnh dấu hai chấm nhấp nháy `haicham.gif` trên nền đen `#000000`, tự cập nhật mỗi giây qua `setInterval` kèm lời chào theo giờ hệ thống.
 
 <p><img src="ex02/images/greatwall.jpg" alt="Vạn Lý Trường Thành — Bài 02" width="420"></p>
 
