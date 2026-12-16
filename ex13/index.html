@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Ứng dụng Đồng hồ số điện tử thời gian thực (hh:mm:ss) dùng ảnh LED 7 thanh GIF kết hợp setInterval và lời chào theo giờ hệ thống.">
+    <meta property="og:title" content="Đồng hồ số điện tử thời gian thực">
+    <meta property="og:description" content="Đồng hồ điện tử LED 7 thanh hiển thị giờ, phút, giây theo thời gian thực cùng lời chào theo buổi.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vukhanhminh1601-png.github.io/cse122-2551261056/ex13/">
+    <meta property="og:image" content="https://vukhanhminh1601-png.github.io/cse122-2551261056/ex13/images/08.gif">
+    <title>Đồng hồ số điện tử thời gian thực</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <article class="clock-card">
+            <h1 id="clock-title" class="sr-only">Đồng hồ số điện tử thời gian thực</h1>
+
+            <section class="clock-display" id="clock-display" role="timer" aria-labelledby="clock-title">
+                <img class="clock-digit" id="hour-tens" src="images/00.gif" alt="0" width="54" height="88" decoding="async">
+                <img class="clock-digit" id="hour-ones" src="images/00.gif" alt="0" width="54" height="88" decoding="async">
+                <img class="clock-colon" src="images/haicham.gif" alt=":" width="26" height="88" decoding="async">
+                <img class="clock-digit" id="minute-tens" src="images/00.gif" alt="0" width="54" height="88" decoding="async">
+                <img class="clock-digit" id="minute-ones" src="images/00.gif" alt="0" width="54" height="88" decoding="async">
+                <img class="clock-colon" src="images/haicham.gif" alt=":" width="26" height="88" decoding="async">
+                <img class="clock-digit" id="second-tens" src="images/00.gif" alt="0" width="54" height="88" decoding="async">
+                <img class="clock-digit" id="second-ones" src="images/00.gif" alt="0" width="54" height="88" decoding="async">
+            </section>
+
+            <div class="greeting-panel">
+                <div class="greeting-box">
+                    <p class="greeting-text" id="greeting" aria-live="polite">Chào buổi sáng</p>
+                </div>
+            </div>
+        </article>
+
+        <footer class="page-footer">Đồng hồ số điện tử thời gian thực (setInterval) — CSE122</footer>
+    </main>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
