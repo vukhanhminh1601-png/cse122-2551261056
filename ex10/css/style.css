@@ -38,6 +38,18 @@ main {
     align-items: center;
 }
 
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 .the-form {
     width: min(100%, 660px);
     background-color: var(--surface);
@@ -64,7 +76,7 @@ main {
     color: rgba(255, 255, 255, 0.9);
 }
 
-.noi-dung-form {
+.contact-form {
     padding: 24px 26px 26px;
     display: flex;
     flex-direction: column;
@@ -77,21 +89,21 @@ main {
     gap: 16px;
 }
 
-.truong-nhap {
+.form-field {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.truong-nhap label {
+.form-field label {
     font-weight: 600;
     font-size: 13.5px;
     color: var(--text-main);
 }
 
-.truong-nhap input,
-.truong-nhap select,
-.truong-nhap textarea {
+.form-field input,
+.form-field select,
+.form-field textarea {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--border-input);
@@ -102,26 +114,26 @@ main {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.truong-nhap textarea {
+.form-field textarea {
     resize: vertical;
     min-height: 96px;
 }
 
-.truong-nhap input:focus,
-.truong-nhap select:focus,
-.truong-nhap textarea:focus {
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
     outline: none;
     border-color: var(--brand-teal);
     box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18);
 }
 
-.dong-dong-y {
+.consent-row {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.dong-dong-y input[type="checkbox"] {
+.consent-row input[type="checkbox"] {
     width: 16px;
     height: 16px;
     margin: 0;
@@ -130,20 +142,20 @@ main {
     flex-shrink: 0;
 }
 
-.dong-dong-y label {
+.consent-row label {
     font-size: 13.5px;
     cursor: pointer;
 }
 
-.nhom-nut {
+.form-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 4px;
 }
 
-.nut-gui,
-.nut-nhap-lai {
+.btn-submit,
+.btn-reset {
     padding: 10px 20px;
     border: none;
     border-radius: 6px;
@@ -153,34 +165,34 @@ main {
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.nut-gui {
+.btn-submit {
     background-color: var(--brand-teal);
     color: var(--text-light);
 }
 
-.nut-gui:hover {
+.btn-submit:hover {
     background-color: var(--brand-teal-hover);
     transform: translateY(-1px);
 }
 
-.nut-nhap-lai {
+.btn-reset {
     background-color: var(--btn-reset-bg);
     color: var(--btn-reset-text);
 }
 
-.nut-nhap-lai:hover {
+.btn-reset:hover {
     background-color: var(--btn-reset-hover);
     transform: translateY(-1px);
 }
 
-.dong-dong-y input[type="checkbox"]:focus-visible,
-.nut-gui:focus-visible,
-.nut-nhap-lai:focus-visible {
+.consent-row input[type="checkbox"]:focus-visible,
+.btn-submit:focus-visible,
+.btn-reset:focus-visible {
     outline: 2px solid var(--brand-teal);
     outline-offset: 2px;
 }
 
-.chan-trang {
+.page-footer {
     margin-top: 14px;
     font-size: 13px;
     color: var(--text-muted);
@@ -196,7 +208,7 @@ main {
         padding: 18px 20px;
     }
 
-    .noi-dung-form {
+    .contact-form {
         padding: 20px;
     }
 }
@@ -219,16 +231,16 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .truong-nhap input,
-    .truong-nhap select,
-    .truong-nhap textarea,
-    .nut-gui,
-    .nut-nhap-lai {
+    .form-field input,
+    .form-field select,
+    .form-field textarea,
+    .btn-submit,
+    .btn-reset {
         transition: none;
     }
 
-    .nut-gui:hover,
-    .nut-nhap-lai:hover {
+    .btn-submit:hover,
+    .btn-reset:hover {
         transform: none;
     }
 }
