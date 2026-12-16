@@ -5,17 +5,18 @@
 :root {
     --brand-red: #C62828;
     --brand-blue: #1565C0;
-    --btn-bg: #4f6478;
-    --btn-hover: #3e5061;
+    --btn-bg: var(--brand-blue);
+    --btn-hover: #0d47a1;
     --bg-page: #f3f5f8;
     --frame-bg: rgba(255, 255, 255, 0.94);
-    --card-bg: #FFFFFF;
-    --card-border: #cccccc;
+    --sheet-bg: #FFFFFF;
+    --sheet-border: #cccccc;
     --input-bg: #ffffff;
     --input-border: #cbd5e1;
     --text-main: #1e293b;
     --text-light: #ffffff;
     --text-muted: #64748b;
+    --greeting-color: var(--brand-red);
     --error-text: var(--brand-red);
 }
 
@@ -61,8 +62,8 @@ main {
 }
 
 .to-lich {
-    border: 1px solid var(--card-border);
-    background-color: var(--card-bg);
+    border: 1px solid var(--sheet-border);
+    background-color: var(--sheet-bg);
     border-radius: 8px;
     padding: 20px 16px;
     text-align: center;
@@ -99,7 +100,7 @@ main {
 }
 
 .chao {
-    color: var(--brand-red);
+    color: var(--greeting-color);
     font-size: 17px;
     font-style: italic;
     font-weight: 600;
@@ -217,25 +218,18 @@ main {
         --brand-blue: #1565C0;
         --bg-page: #0f172a;
         --frame-bg: rgba(30, 41, 59, 0.94);
-        --card-bg: #f8fafc;
-        --card-border: #334155;
+        --sheet-bg: #f8fafc;
+        --sheet-border: #334155;
         --input-bg: #0f172a;
         --input-border: #475569;
         --text-main: #e2e8f0;
         --text-muted: #94a3b8;
+        --greeting-color: #f87171;
         --error-text: #fca5a5;
     }
 
     body {
         background-image: none;
-    }
-
-    .chao {
-        background-color: var(--card-bg);
-        border-radius: 999px;
-        padding: 6px 16px;
-        width: fit-content;
-        margin: 16px auto;
     }
 }
 
