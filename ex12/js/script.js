@@ -65,12 +65,16 @@ document.addEventListener('DOMContentLoaded', function () {
     const monthInput = document.getElementById('nhap-thang');
     const yearInput = document.getElementById('nhap-nam');
 
+    function updateGreeting() {
+        greetingEl.textContent = getGreeting(new Date().getHours());
+    }
+
     function renderCalendar(date) {
         yearEl.textContent = String(date.getFullYear());
         monthEl.textContent = 'Tháng ' + String(date.getMonth() + 1);
         dayEl.textContent = String(date.getDate());
         weekdayEl.textContent = formatWeekday(date);
-        greetingEl.textContent = getGreeting(new Date().getHours());
+        updateGreeting();
     }
 
     const today = new Date();
@@ -78,6 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
     monthInput.value = String(today.getMonth() + 1);
     yearInput.value = String(today.getFullYear());
     renderCalendar(today);
+    setInterval(updateGreeting, 60000);
 
     form.addEventListener('submit', function (event) {
         event.preventDefault();
