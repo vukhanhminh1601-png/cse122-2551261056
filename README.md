@@ -21,7 +21,7 @@ Kho lưu trữ các bài tập thực hành học phần **Thiết kế Web (CSE
 
 ## Project Structure
 
-Mỗi bài tập được tổ chức theo cấu trúc thống nhất (`ex01/`, `ex09/`, `ex10/` chỉ gồm `index.html` và `css/style.css` do không dùng ảnh ngoài; `ex02/`–`ex08/`, `ex11/` có thêm `images/`; các bài JavaScript từ `ex12/` có thêm `js/script.js`):
+Mỗi bài tập được tổ chức theo quy chuẩn nộp bài KTZSmartLMS (nộp tại `exNN/index.html` thay cho `baiNN.html` ở thư mục gốc; ví dụ Bài 10 nộp tại `ex10/index.html`): `ex01/`, `ex09/`, `ex10/` chỉ gồm `index.html` và `css/style.css` do không dùng ảnh ngoài; `ex02/`–`ex08/`, `ex11/` có thêm `images/`; các bài JavaScript từ `ex12/` có thêm `js/script.js`:
 
 ```text
 cse122-2551261056/
@@ -83,21 +83,23 @@ npm run serve
   - Bài 11: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex11/
   - Bài 12: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex12/
 
-![Vạn Lý Trường Thành — Bài 02](ex02/images/greatwall.jpg)
+- **Bài 10 (`ex10/index.html`):** Biểu mẫu liên hệ khách hàng HTML5 (bố cục lưới 2 cột `.dong-2-cot`, kiểm tra dữ liệu nhập, đầy đủ thuộc tính ARIA, tương phản cao và hỗ trợ Dark Mode — không sử dụng ảnh ngoài).
 
-![Vịnh Hạ Long — Bài 03](ex03/images/vinh-ha-long.jpg)
+<p><img src="ex02/images/greatwall.jpg" alt="Vạn Lý Trường Thành — Bài 02" width="420"></p>
 
-![Đà Nẵng bên sông Hàn — Bài 04](ex04/images/da-nang.jpg)
+<p><img src="ex03/images/vinh-ha-long.jpg" alt="Vịnh Hạ Long — Bài 03" width="420"></p>
 
-![Hoa tươi Nhân Ái — Bài 05](ex05/images/Rose.gif)
+<p><img src="ex04/images/da-nang.jpg" alt="Đà Nẵng bên sông Hàn — Bài 04" width="420"></p>
 
-![Các món ngon Hà Nội — Bài 06](ex06/images/Bat.gif)
+<p><img src="ex05/images/Rose.gif" alt="Hoa tươi Nhân Ái — Bài 05" width="420"></p>
 
-![Double Rich — Bài 07](ex07/images/DoubleRich.jpg)
+<p><img src="ex06/images/Bat.gif" alt="Các món ngon Hà Nội — Bài 06" width="420"></p>
 
-![Cổng thông tin chuyên mục — Bài 08](ex08/images/traucau.jpg)
+<p><img src="ex07/images/DoubleRich.jpg" alt="Double Rich — Bài 07" width="420"></p>
 
-![Thư viện ảnh Việt Nam — Bài 11](ex11/images/1-vinh-ha-long.jpg)
+<p><img src="ex08/images/traucau.jpg" alt="Cổng thông tin chuyên mục — Bài 08" width="420"></p>
+
+<p><img src="ex11/images/1-vinh-ha-long.jpg" alt="Thư viện ảnh Việt Nam — Bài 11" width="420"></p>
 
 ## Author / Contact
 
