@@ -85,6 +85,7 @@ npm run serve
 
 - **Bài 10 (`ex10/index.html`):** Biểu mẫu liên hệ khách hàng HTML5 (bố cục lưới 2 cột `.dong-2-cot`, kiểm tra dữ liệu nhập, đầy đủ thuộc tính ARIA, tương phản cao và hỗ trợ Dark Mode — không sử dụng ảnh ngoài).
 - **Bài 11 (`ex11/index.html`):** Thư viện ảnh danh thắng Việt Nam gồm 6 địa danh trình bày bằng `<figure>`/`<figcaption>` trên nền tối `#0f172a`, lưới 3 cột × 2 hàng (`.luoi-anh`), đồng bộ chiều cao ảnh `170px` với `object-fit: cover`.
+- **Bài 12 (`ex12/index.html`):** Ứng dụng In lịch tờ theo Ngày – Tháng – Năm mô phỏng tờ lịch bloc truyền thống (`#C62828`, `#1565C0`), kiểm tra ngày hợp lệ, hiển thị thứ bằng `Intl.DateTimeFormat('vi-VN', { weekday: 'long' })` và cập nhật lời chào theo giờ tự động.
 
 <p><img src="ex02/images/greatwall.jpg" alt="Vạn Lý Trường Thành — Bài 02" width="420"></p>
 
