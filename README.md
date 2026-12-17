@@ -20,10 +20,11 @@ Kho lưu trữ các bài tập thực hành học phần **Thiết kế Web (CSE
 | `ex12/` | Bài 12: Ứng dụng In lịch tờ theo Ngày – Tháng – Năm |
 | `ex13/` | Bài 13: Đồng hồ số điện tử thời gian thực (setInterval) |
 | `ex14/` | Bài 14: Trang chuyên đề “6 Kỳ quan thiên nhiên Việt Nam” |
+| `ex15/` | Bài 15: Ứng dụng Máy tính bỏ túi đơn giản (Calculator) |
 
 ## Project Structure
 
-Mỗi bài tập được tổ chức theo quy chuẩn nộp bài KTZSmartLMS (nộp tại `exNN/index.html` thay cho `baiNN.html` ở thư mục gốc; ví dụ Bài 10 nộp tại `ex10/index.html`): `ex01/`, `ex09/`, `ex10/` chỉ gồm `index.html` và `css/style.css` do không dùng ảnh ngoài; `ex02/`–`ex08/`, `ex11/` có thêm `images/`; các bài JavaScript từ `ex12/` có thêm `js/script.js`:
+Mỗi bài tập được tổ chức theo quy chuẩn nộp bài KTZSmartLMS (nộp tại `exNN/index.html` thay cho `baiNN.html` ở thư mục gốc; ví dụ Bài 10 nộp tại `ex10/index.html`): `ex01/`, `ex09/`, `ex10/` chỉ gồm `index.html` và `css/style.css` do không dùng ảnh ngoài; `ex02/`–`ex08/`, `ex11/` có thêm `images/`; `ex12/`–`ex14/` có thêm `js/script.js` và `images/`; `ex15/` gồm `index.html`, `css/style.css` và `js/script.js`:
 
 ```text
 cse122-2551261056/
@@ -40,13 +41,19 @@ cse122-2551261056/
 │   ├── css/
 │   │   └── style.css
 │   └── images/
-└── ex12/, ex13/, ex14/
+├── ex12/, ex13/, ex14/
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   └── script.js
+│   └── images/
+└── ex15/
     ├── index.html
     ├── css/
     │   └── style.css
-    ├── js/
-    │   └── script.js
-    └── images/
+    └── js/
+        └── script.js
 ```
 
 ## Installation
@@ -93,12 +100,14 @@ npm run serve
   - Bài 12: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex12/
   - Bài 13: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex13/
   - Bài 14: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex14/
+  - Bài 15: https://vukhanhminh1601-png.github.io/cse122-2551261056/ex15/
 
 - **Bài 10 (`ex10/index.html`):** Biểu mẫu liên hệ khách hàng HTML5 (bố cục lưới 2 cột `.dong-2-cot`, kiểm tra dữ liệu nhập, đầy đủ thuộc tính ARIA, tương phản cao và hỗ trợ Dark Mode — không sử dụng ảnh ngoài).
 - **Bài 11 (`ex11/index.html`):** Thư viện ảnh danh thắng Việt Nam gồm 6 địa danh trình bày bằng `<figure>`/`<figcaption>` trên nền tối `#0f172a`, lưới 3 cột × 2 hàng (`.luoi-anh`), đồng bộ chiều cao ảnh `170px` với `object-fit: cover`.
 - **Bài 12 (`ex12/index.html`):** Ứng dụng In lịch tờ theo Ngày – Tháng – Năm mô phỏng tờ lịch bloc truyền thống (`#C62828`, `#1565C0`), kiểm tra ngày hợp lệ, hiển thị thứ bằng `Intl.DateTimeFormat('vi-VN', { weekday: 'long' })` và cập nhật lời chào theo giờ tự động.
 - **Bài 13 (`ex13/index.html`):** Đồng hồ số điện tử thời gian thực (`hh:mm:ss`) dùng 10 ảnh số LED 7 thanh `00.gif`–`09.gif` và ảnh dấu hai chấm nhấp nháy `haicham.gif` trên nền đen `#000000`, tự cập nhật đúng nhịp giây thực bằng `setInterval` kèm lời chào theo giờ hệ thống (`Chào buổi sáng!`, `Chào buổi chiều!`, `Chào buổi tối!`).
 - **Bài 14 (`ex14/index.html`):** Trang chuyên đề 6 Kỳ quan thiên nhiên Việt Nam kết xuất động 6 thẻ `<article class="the">` từ mảng đối tượng JavaScript ES6+ (`WONDERS`), dải tiêu đề `#2E7D32`/`#FFEB3B`, đoạn dẫn nhập `#1b5e20`, lưới 3 cột `.luoi-ky-quan` và ảnh cao `150px` có viền đáy `#2E7D32`.
+- **Bài 15 (`ex15/index.html`):** Máy tính bỏ túi đơn giản (Calculator) với vỏ `#111827`, màn hình monospace 2 dòng `#022c22`/`#4ade80`, bàn phím lưới 4×5 (`0` kéo dài 2 cột) và trình phân tích biểu thức toán học an toàn (không `eval`) hỗ trợ bàn phím vật lý — không dùng ảnh ngoài.
 
 ### Tính năng Bài 13
 
