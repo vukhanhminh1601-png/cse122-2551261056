@@ -1,0 +1,356 @@
+'use strict';
+
+const OPERATORS = new Set(['+', '−', '×', '÷', '%']);
+
+/**
+ * Chuẩn hóa ký tự hiển thị thành ký tự toán học ASCII.
+ * @param {string} raw
+ * @returns {string}
+ */
+const normalizeExpression = (raw) =>
+    String(raw)
+        .replace(/×/g, '*')
+        .replace(/÷/g, '/')
+        .replace(/−/g, '-')
+        .replace(/\s+/g, '');
+
+/**
+ * Tách biểu thức thành mảng token hợp lệ (số, toán tử, dấu ngoặc).
+ * @param {string} expr
+ * @returns {Array<{type: string, value: number|string}>}
+ */
+const tokenizeExpression = (expr) => {
+    const tokens = [];
+    let index = 0;
+
+    while (index < expr.length) {
+        const ch = expr[index];
+
+        if ((ch >= '0' && ch <= '9') || ch === '.') {
+            let numStr = '';
+            let dotCount = 0;
+
+            while (index < expr.length && ((expr[index] >= '0' && expr[index] <= '9') || expr[index] === '.')) {
+                if (expr[index] === '.') {
+                    dotCount += 1;
+                }
+                numStr += expr[index];
+                index += 1;
+            }
+
+            if (dotCount > 1 || numStr === '.') {
+                throw new Error('SYNTAX_ERROR');
+            }
+
+            tokens.push({ type: 'number', value: Number(numStr) });
+            continue;
+        }
+
+        if ('+-*/%()'.includes(ch)) {
+            tokens.push({ type: 'op', value: ch });
+            index += 1;
+            continue;
+        }
+
+        throw new Error('SYNTAX_ERROR');
+    }
+
+    return tokens;
+};
+
+/**
+ * Tính giá trị biểu thức toán học an toàn bằng parser đệ quy (không dùng eval).
+ * @param {string} raw
+ * @returns {number}
+ */
+const evaluateExpression = (raw) => {
+    const normalized = normalizeExpression(raw);
+    if (!normalized) {
+        return 0;
+    }
+
+    const tokens = tokenizeExpression(normalized);
+    let pos = 0;
+
+    const peek = () => tokens[pos] || null;
+    const consume = () => {
+        const tok = tokens[pos];
+        pos += 1;
+        return tok;
+    };
+
+    const parsePrimary = () => {
+        const tok = peek();
+        if (!tok) {
+            throw new Error('SYNTAX_ERROR');
+        }
+        if (tok.type === 'number') {
+            consume();
+            return tok.value;
+        }
+        if (tok.value === '(') {
+            consume();
+            const value = parseExpression();
+            const closing = consume();
+            if (!closing || closing.value !== ')') {
+                throw new Error('SYNTAX_ERROR');
+            }
+            return value;
+        }
+        throw new Error('SYNTAX_ERROR');
+    };
+
+    const parsePostfix = () => {
+        let value = parsePrimary();
+        while (peek() && peek().value === '%') {
+            const afterPercent = tokens[pos + 1];
+            const startsOperand = afterPercent && (afterPercent.type === 'number' || afterPercent.value === '(');
+            if (startsOperand) {
+                break;
+            }
+            consume();
+            value /= 100;
+        }
+        return value;
+    };
+
+    const parseUnary = () => {
+        const tok = peek();
+        if (tok && (tok.value === '+' || tok.value === '-')) {
+            consume();
+            const operand = parseUnary();
+            return tok.value === '-' ? -operand : operand;
+        }
+        return parsePostfix();
+    };
+
+    const parseTerm = () => {
+        let value = parseUnary();
+        while (peek() && (peek().value === '*' || peek().value === '/' || peek().value === '%')) {
+            const op = consume().value;
+            const right = parseUnary();
+            if (op === '*') {
+                value *= right;
+            } else if (op === '/') {
+                if (right === 0) {
+                    throw new Error('DIV_ZERO');
+                }
+                value /= right;
+            } else {
+                if (right === 0) {
+                    throw new Error('DIV_ZERO');
+                }
+                value %= right;
+            }
+        }
+        return value;
+    };
+
+    const parseExpression = () => {
+        let value = parseTerm();
+        while (peek() && (peek().value === '+' || peek().value === '-')) {
+            const op = consume().value;
+            const right = parseTerm();
+            value = op === '+' ? value + right : value - right;
+        }
+        return value;
+    };
+
+    const result = parseExpression();
+    if (pos !== tokens.length || !Number.isFinite(result)) {
+        throw new Error('SYNTAX_ERROR');
+    }
+    return result;
+};
+
+/**
+ * Định dạng kết quả số gọn sạch, loại bỏ sai số dấu phẩy động.
+ * @param {number} value
+ * @returns {string}
+ */
+const formatResult = (value) => {
+    const cleaned = Object.is(value, -0) ? 0 : Number(value.toPrecision(12));
+    return String(cleaned);
+};
+
+/**
+ * Gợi ý dấu ngoặc phù hợp tiếp theo dựa trên biểu thức hiện tại.
+ * @param {string} expr
+ * @returns {string}
+ */
+const getNextParen = (expr) => {
+    let openCount = 0;
+    for (const ch of expr) {
+        if (ch === '(') openCount += 1;
+        else if (ch === ')') openCount -= 1;
+    }
+
+    const last = expr.slice(-1);
+    const endsWithValue = (last >= '0' && last <= '9') || last === ')' || last === '%';
+
+    if (openCount > 0 && endsWithValue) {
+        return ')';
+    }
+    if (endsWithValue) {
+        return '×(';
+    }
+    return '(';
+};
+
+/**
+ * Định dạng biểu thức hiển thị có khoảng trắng quanh phép tính để dễ đọc.
+ * @param {string} expr
+ * @returns {string}
+ */
+const formatDisplayExpression = (expr) =>
+    expr.replace(/([+−×÷])/g, ' $1 ').replace(/\s+/g, ' ').trim();
+
+const initCalculator = () => {
+    const expressionEl = document.getElementById('expression');
+    const resultEl = document.getElementById('result');
+    const keypadEl = document.getElementById('keypad');
+
+    let currentExpression = '';
+    let justEvaluated = false;
+
+    const renderScreen = (resultText = '0') => {
+        expressionEl.textContent = formatDisplayExpression(currentExpression);
+        resultEl.textContent = resultText;
+    };
+
+    const appendDigit = (digit) => {
+        if (justEvaluated) {
+            currentExpression = '';
+            justEvaluated = false;
+        }
+
+        if (digit === '.') {
+            const parts = currentExpression.split(/[+−×÷%()]/);
+            const activeNumber = parts[parts.length - 1];
+            if (activeNumber.includes('.')) {
+                return;
+            }
+            currentExpression += activeNumber === '' ? '0.' : '.';
+        } else {
+            currentExpression += digit;
+        }
+
+        renderScreen(resultEl.textContent === 'Lỗi chia 0' || resultEl.textContent === 'Lỗi cú pháp' ? '0' : resultEl.textContent);
+    };
+
+    const appendOperator = (op) => {
+        justEvaluated = false;
+        if (!currentExpression && op !== '−') {
+            return;
+        }
+
+        const last = currentExpression.slice(-1);
+        if (OPERATORS.has(last) && op !== '−') {
+            currentExpression = currentExpression.slice(0, -1) + op;
+        } else {
+            currentExpression += op;
+        }
+        renderScreen(resultEl.textContent);
+    };
+
+    const handleParen = () => {
+        if (justEvaluated) {
+            currentExpression = '';
+            justEvaluated = false;
+        }
+        currentExpression += getNextParen(currentExpression);
+        renderScreen(resultEl.textContent);
+    };
+
+    const clearAll = () => {
+        currentExpression = '';
+        justEvaluated = false;
+        renderScreen('0');
+    };
+
+    const backspace = () => {
+        if (justEvaluated) {
+            clearAll();
+            return;
+        }
+        currentExpression = currentExpression.slice(0, -1);
+        renderScreen(currentExpression ? resultEl.textContent : '0');
+    };
+
+    const compute = () => {
+        if (!currentExpression) {
+            renderScreen('0');
+            return;
+        }
+        try {
+            const value = evaluateExpression(currentExpression);
+            const formatted = formatResult(value);
+            renderScreen(formatted);
+            currentExpression = formatted;
+            justEvaluated = true;
+        } catch (err) {
+            const message = err.message === 'DIV_ZERO' ? 'Lỗi chia 0' : 'Lỗi cú pháp';
+            renderScreen(message);
+            justEvaluated = true;
+        }
+    };
+
+    keypadEl.addEventListener('click', (event) => {
+        const btn = event.target.closest('button');
+        if (!btn) {
+            return;
+        }
+
+        const action = btn.dataset.action;
+        const value = btn.dataset.value;
+
+        if (action === 'clear') {
+            clearAll();
+        } else if (action === 'paren') {
+            handleParen();
+        } else if (action === 'equals') {
+            compute();
+        } else if (value) {
+            if (OPERATORS.has(value)) {
+                appendOperator(value);
+            } else {
+                appendDigit(value);
+            }
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        const { key } = event;
+        if ((key >= '0' && key <= '9') || key === '.') {
+            appendDigit(key);
+        } else if (key === '+') {
+            appendOperator('+');
+        } else if (key === '-') {
+            appendOperator('−');
+        } else if (key === '*') {
+            appendOperator('×');
+        } else if (key === '/') {
+            event.preventDefault();
+            appendOperator('÷');
+        } else if (key === '%') {
+            appendOperator('%');
+        } else if (key === '(' || key === ')') {
+            handleParen();
+        } else if (key === 'Enter' || key === '=') {
+            event.preventDefault();
+            compute();
+        } else if (key === 'Backspace') {
+            backspace();
+        } else if (key === 'Escape' || key === 'c' || key === 'C') {
+            clearAll();
+        }
+    });
+
+    renderScreen('0');
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCalculator);
+} else {
+    initCalculator();
+}
