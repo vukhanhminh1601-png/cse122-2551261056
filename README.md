@@ -68,6 +68,13 @@ npm run serve
 
 - Hoặc mở thư mục dự án trong VS Code và khởi chạy bằng tiện ích **Live Server**.
 
+## Author / Contact
+
+- **Author:** Vũ Khánh Minh
+- **Student ID (MSSV):** 2551261056
+- **GitHub:** https://github.com/vukhanhminh1601-png
+- **Repository:** https://github.com/vukhanhminh1601-png/cse122-2551261056
+
 ## Demo & Preview
 
 - **GitHub Pages (khi bật Pages trên nhánh `main`):**
@@ -88,7 +95,14 @@ npm run serve
 - **Bài 10 (`ex10/index.html`):** Biểu mẫu liên hệ khách hàng HTML5 (bố cục lưới 2 cột `.dong-2-cot`, kiểm tra dữ liệu nhập, đầy đủ thuộc tính ARIA, tương phản cao và hỗ trợ Dark Mode — không sử dụng ảnh ngoài).
 - **Bài 11 (`ex11/index.html`):** Thư viện ảnh danh thắng Việt Nam gồm 6 địa danh trình bày bằng `<figure>`/`<figcaption>` trên nền tối `#0f172a`, lưới 3 cột × 2 hàng (`.luoi-anh`), đồng bộ chiều cao ảnh `170px` với `object-fit: cover`.
 - **Bài 12 (`ex12/index.html`):** Ứng dụng In lịch tờ theo Ngày – Tháng – Năm mô phỏng tờ lịch bloc truyền thống (`#C62828`, `#1565C0`), kiểm tra ngày hợp lệ, hiển thị thứ bằng `Intl.DateTimeFormat('vi-VN', { weekday: 'long' })` và cập nhật lời chào theo giờ tự động.
-- **Bài 13 (`ex13/index.html`):** Đồng hồ số điện tử thời gian thực (`hh:mm:ss`) dùng 10 ảnh số LED 7 thanh `00.gif`–`09.gif` và ảnh dấu hai chấm nhấp nháy `haicham.gif` trên nền đen `#000000`, tự cập nhật mỗi giây qua `setInterval` kèm lời chào theo giờ hệ thống.
+- **Bài 13 (`ex13/index.html`):** Đồng hồ số điện tử thời gian thực (`hh:mm:ss`) dùng 10 ảnh số LED 7 thanh `00.gif`–`09.gif` và ảnh dấu hai chấm nhấp nháy `haicham.gif` trên nền đen `#000000`, tự cập nhật đúng nhịp giây thực bằng `setInterval` kèm lời chào theo giờ hệ thống (`Chào buổi sáng!`, `Chào buổi chiều!`, `Chào buổi tối!`).
+
+### Tính năng Bài 13
+
+- **Hiển thị `hh:mm:ss` thời gian thực:** Tách hàng chục (`Math.floor(value / 10)`) và hàng đơn vị (`value % 10`) sang các tệp ảnh LED 7 thanh `ex13/images/00.gif`–`09.gif` cùng ảnh nhấp nháy `haicham.gif`.
+- **Đồng bộ theo giây thực:** Khởi tạo ngay khi DOM sẵn sàng, căn nhịp tới mốc giây kế tiếp bằng `1000 - (Date.now() % 1000)` rồi cập nhật mỗi giây với `setInterval(updateClock, 1000)`.
+- **Lời chào theo giờ hệ thống:** Tự động hiển thị `Chào buổi sáng!` (trước 12h), `Chào buổi chiều!` (12h–17h) hoặc `Chào buổi tối!` (từ 18h) với màu đỏ thương hiệu `#C62828` trên nền sáng kể cả trong Dark Mode.
+- **Cách chạy:** Mở trực tiếp [ex13/index.html](ex13/index.html) hoặc chạy `npm run serve` và truy cập `/ex13/`.
 
 <p><img src="ex02/images/greatwall.jpg" alt="Vạn Lý Trường Thành — Bài 02" width="420"></p>
 
@@ -105,10 +119,3 @@ npm run serve
 <p><img src="ex08/images/traucau.jpg" alt="Cổng thông tin chuyên mục — Bài 08" width="420"></p>
 
 <p><img src="ex11/images/1-vinh-ha-long.jpg" alt="Thư viện ảnh Việt Nam — Bài 11" width="420"></p>
-
-## Author / Contact
-
-- **Author:** Vũ Khánh Minh
-- **Student ID (MSSV):** 2551261056
-- **GitHub:** https://github.com/vukhanhminh1601-png
-- **Repository:** https://github.com/vukhanhminh1601-png/cse122-2551261056
