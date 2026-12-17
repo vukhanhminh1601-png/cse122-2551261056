@@ -7,7 +7,7 @@
     --greeting-color: #C62828;
     --page-bg: #edf2f7;
     --panel-bg: #eef2f6;
-    --greeting-bg: #ffffff;
+    --greeting-sheet-bg: #ffffff;
     --text-muted: #64748b;
     --shadow-card: rgba(15, 23, 42, 0.14);
 }
@@ -73,7 +73,7 @@ main {
 }
 
 .greeting-box {
-    background-color: var(--greeting-bg);
+    background-color: var(--greeting-sheet-bg);
     border-radius: 14px;
     padding: 18px 20px;
     text-align: center;
@@ -123,16 +123,16 @@ main {
     :root {
         color-scheme: dark;
         --clock-bg: #000000;
-        --greeting-color: #f87171;
+        --greeting-color: #C62828;
         --page-bg: #0f172a;
         --panel-bg: #1e293b;
-        --greeting-bg: #0f172a;
+        --greeting-sheet-bg: #f8fafc;
         --text-muted: #94a3b8;
         --shadow-card: rgba(0, 0, 0, 0.45);
     }
 
     .greeting-box {
-        border: 1px solid rgba(148, 163, 184, 0.16);
+        border: 1px solid rgba(148, 163, 184, 0.2);
     }
 }
 
