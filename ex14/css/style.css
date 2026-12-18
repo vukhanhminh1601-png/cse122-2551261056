@@ -9,7 +9,8 @@
     --border-light: #e0e6df;
     --page-bg: #f1f5f2;
     --surface-bg: #ffffff;
-    --intro-sheet-bg: #ffffff;
+    --intro-bg: #ffffff;
+    --intro-text: var(--brand-green-dark);
     --card-bg: #ffffff;
     --card-title-color: #1b5e20;
     --card-text-color: #334155;
@@ -55,8 +56,8 @@ main {
 
 .dan-nhap {
     margin: 0;
-    color: var(--brand-green-dark);
-    background-color: var(--intro-sheet-bg);
+    color: var(--intro-text);
+    background-color: var(--intro-bg);
     border-bottom: 1px solid var(--border-light);
     font-style: italic;
     font-size: 14.5px;
@@ -111,7 +112,8 @@ main {
     color: var(--card-text-color);
 }
 
-.noscript-note {
+.noscript-note,
+.error-note {
     margin: 0;
     padding: 20px 24px;
     text-align: center;
@@ -154,7 +156,8 @@ main {
         --brand-green-dark: #1b5e20;
         --page-bg: #0f172a;
         --surface-bg: #162032;
-        --intro-sheet-bg: #f1f5f1;
+        --intro-bg: #13251b;
+        --intro-text: #86efac;
         --card-bg: #1e293b;
         --border-light: #334155;
         --card-title-color: #e2e8f0;
