@@ -1,6 +1,7 @@
 'use strict';
 
-const OPERATORS = new Set(['+', '−', '×', '÷', '%']);
+const BINARY_OPERATORS = new Set(['+', '−', '×', '÷']);
+const ALL_OPERATORS = new Set(['+', '−', '×', '÷', '%']);
 
 /**
  * Chuẩn hóa ký tự hiển thị thành ký tự toán học ASCII.
@@ -212,6 +213,7 @@ const initCalculator = () => {
 
     let currentExpression = '';
     let justEvaluated = false;
+    let hasError = false;
 
     const renderScreen = (resultText = '0') => {
         expressionEl.textContent = formatDisplayExpression(currentExpression);
@@ -219,9 +221,12 @@ const initCalculator = () => {
     };
 
     const appendDigit = (digit) => {
-        if (justEvaluated) {
+        let nextResult = resultEl.textContent;
+        if (justEvaluated || hasError) {
             currentExpression = '';
             justEvaluated = false;
+            hasError = false;
+            nextResult = '0';
         }
 
         if (digit === '.') {
@@ -235,41 +240,56 @@ const initCalculator = () => {
             currentExpression += digit;
         }
 
-        renderScreen(resultEl.textContent === 'Lỗi chia 0' || resultEl.textContent === 'Lỗi cú pháp' ? '0' : resultEl.textContent);
+        renderScreen(nextResult);
     };
 
     const appendOperator = (op) => {
+        if (hasError) {
+            currentExpression = '';
+            hasError = false;
+            justEvaluated = false;
+        }
         justEvaluated = false;
+
         if (!currentExpression && op !== '−') {
+            renderScreen('0');
             return;
         }
 
         const last = currentExpression.slice(-1);
-        if (OPERATORS.has(last) && op !== '−') {
+        if (last === '(' && op !== '−') {
+            return;
+        }
+
+        if (BINARY_OPERATORS.has(last) && op !== '−') {
             currentExpression = currentExpression.slice(0, -1) + op;
         } else {
             currentExpression += op;
         }
-        renderScreen(resultEl.textContent);
+        renderScreen(resultEl.textContent === 'Lỗi chia 0' || resultEl.textContent === 'Lỗi cú pháp' ? '0' : resultEl.textContent);
     };
 
     const handleParen = () => {
-        if (justEvaluated) {
+        let nextResult = resultEl.textContent;
+        if (justEvaluated || hasError) {
             currentExpression = '';
             justEvaluated = false;
+            hasError = false;
+            nextResult = '0';
         }
         currentExpression += getNextParen(currentExpression);
-        renderScreen(resultEl.textContent);
+        renderScreen(nextResult);
     };
 
     const clearAll = () => {
         currentExpression = '';
         justEvaluated = false;
+        hasError = false;
         renderScreen('0');
     };
 
     const backspace = () => {
-        if (justEvaluated) {
+        if (justEvaluated || hasError) {
             clearAll();
             return;
         }
@@ -288,10 +308,12 @@ const initCalculator = () => {
             renderScreen(formatted);
             currentExpression = formatted;
             justEvaluated = true;
+            hasError = false;
         } catch (err) {
             const message = err.message === 'DIV_ZERO' ? 'Lỗi chia 0' : 'Lỗi cú pháp';
             renderScreen(message);
             justEvaluated = true;
+            hasError = true;
         }
     };
 
@@ -311,7 +333,7 @@ const initCalculator = () => {
         } else if (action === 'equals') {
             compute();
         } else if (value) {
-            if (OPERATORS.has(value)) {
+            if (ALL_OPERATORS.has(value)) {
                 appendOperator(value);
             } else {
                 appendDigit(value);
