@@ -58,8 +58,8 @@ const createWonderCard = (wonder, index) => {
     const img = document.createElement('img');
     img.setAttribute('src', wonder.image);
     img.setAttribute('alt', wonder.alt);
-    img.setAttribute('width', '402');
-    img.setAttribute('height', '202');
+    img.setAttribute('width', '300');
+    img.setAttribute('height', '150');
     img.setAttribute('decoding', 'async');
     if (index >= 3) {
         img.setAttribute('loading', 'lazy');
@@ -98,8 +98,18 @@ const renderWonders = (container, wonders) => {
 
 const initPage = () => {
     const gridEl = document.getElementById('wonders-grid');
-    if (gridEl) {
+    if (!gridEl) {
+        return;
+    }
+
+    try {
         renderWonders(gridEl, WONDERS);
+    } catch (_err) {
+        const errorEl = document.createElement('p');
+        errorEl.className = 'error-note';
+        errorEl.setAttribute('role', 'alert');
+        errorEl.textContent = 'Không thể hiển thị danh sách kỳ quan. Vui lòng tải lại trang.';
+        gridEl.appendChild(errorEl);
     }
 };
 
