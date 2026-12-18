@@ -203,8 +203,27 @@ const getNextParen = (expr) => {
  * @param {string} expr
  * @returns {string}
  */
-const formatDisplayExpression = (expr) =>
-    expr.replace(/([+−×÷])/g, ' $1 ').replace(/\s+/g, ' ').trim();
+const formatDisplayExpression = (expr) => {
+    let out = '';
+    for (let i = 0; i < expr.length; i += 1) {
+        const ch = expr[i];
+        const prev = i > 0 ? expr[i - 1] : '';
+        const next = i + 1 < expr.length ? expr[i + 1] : '';
+
+        if (ch === '+' || ch === '×' || ch === '÷') {
+            out += ` ${ch} `;
+        } else if (ch === '−') {
+            const isUnary = i === 0 || prev === '(' || BINARY_OPERATORS.has(prev);
+            out += isUnary ? '−' : ' − ';
+        } else if (ch === '%') {
+            const isModulo = (next >= '0' && next <= '9') || next === '(';
+            out += isModulo ? ' % ' : '%';
+        } else {
+            out += ch;
+        }
+    }
+    return out.replace(/\s+/g, ' ').trim();
+};
 
 const initCalculator = () => {
     const expressionEl = document.getElementById('expression');
@@ -363,7 +382,7 @@ const initCalculator = () => {
             compute();
         } else if (key === 'Backspace') {
             backspace();
-        } else if (key === 'Escape' || key === 'c' || key === 'C') {
+        } else if (key === 'Escape' || key === 'Delete' || key === 'c' || key === 'C') {
             clearAll();
         }
     });
