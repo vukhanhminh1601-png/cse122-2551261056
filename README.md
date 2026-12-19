@@ -21,6 +21,7 @@ Kho lưu trữ bài tập thực hành **Thiết kế Web (CSE122)** theo chuẩ
 | `ex13/` | Bài 13: Đồng hồ số điện tử thời gian thực (`setInterval`) | [ex13](https://vukhanhminh1601-png.github.io/cse122-2551261056/ex13/) |
 | `ex14/` | Bài 14: Trang chuyên đề “6 Kỳ quan thiên nhiên Việt Nam” | [ex14](https://vukhanhminh1601-png.github.io/cse122-2551261056/ex14/) |
 | `ex15/` | Bài 15: Ứng dụng Máy tính bỏ túi đơn giản (Calculator) | [ex15](https://vukhanhminh1601-png.github.io/cse122-2551261056/ex15/) |
+| `ex16/` | Bài 16: Quản lý danh sách việc cần làm (To-do List) | [ex16](https://vukhanhminh1601-png.github.io/cse122-2551261056/ex16/) |
 
 ## Project Structure
 
@@ -30,7 +31,7 @@ cse122-2551261056/
 ├── ex01/, ex09/, ex10/   # index.html + css/style.css
 ├── ex02/–ex08/, ex11/    # index.html + css/style.css + images/
 ├── ex12/–ex14/           # index.html + css/style.css + js/script.js + images/
-└── ex15/                 # index.html + css/style.css + js/script.js
+└── ex15/, ex16/          # index.html + css/style.css + js/script.js
 ```
 
 ## Installation & Usage
@@ -57,6 +58,7 @@ Mở `exNN/index.html`, chạy `npm run serve`, hoặc xem bản HTTPS trên Git
 - **Bài 13 (`ex13/index.html`):** Đồng hồ LED `hh:mm:ss` (`00.gif`–`09.gif`, `haicham.gif`), `setInterval`, lời chào `!`.
 - **Bài 14 (`ex14/index.html`):** 6 Kỳ quan render động `<article class="the">` (`WONDERS`), `#2E7D32`/`#FFEB3B`, `.luoi-ky-quan`, preload hero.
 - **Bài 15 (`ex15/index.html`):** Máy tính `#111827`, `#022c22`/`#4ade80`, lưới 4×5, parser an toàn, chống tràn (`MAX_EXPRESSION_LENGTH = 60`). **Phím tắt:** `0–9 . + - * / % ( )`, `Enter`/`=` tính, `Backspace` xóa, `Esc`/`Delete`/`C` xóa sạch.
+- **Bài 16 (`ex16/index.html`):** To-do List chủ đề tím `#6d28d9`, thêm/đánh dấu `.done`/xoá bằng JS ES6+ an toàn (không `innerHTML`), tự đếm việc chưa xong và lưu `localStorage`.
 
 <p>
   <img src="ex02/images/greatwall.jpg" alt="Bài 02" width="240">
@@ -69,4 +71,5 @@ Mở `exNN/index.html`, chạy `npm run serve`, hoặc xem bản HTTPS trên Git
   <img src="ex11/images/1-vinh-ha-long.jpg" alt="Bài 11" width="240">
   <img src="ex14/images/1-vinh-ha-long.jpg" alt="Bài 14" width="240">
   <img src="assets/ex15-preview.png" alt="Bài 15" width="240">
+  <img src="assets/ex16-preview.png" alt="Bài 16" width="240">
 </p>
