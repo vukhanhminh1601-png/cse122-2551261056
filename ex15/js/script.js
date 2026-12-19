@@ -2,6 +2,19 @@
 
 const BINARY_OPERATORS = new Set(['+', '−', '×', '÷']);
 const ALL_OPERATORS = new Set(['+', '−', '×', '÷', '%']);
+const MAX_EXPRESSION_LENGTH = 60;
+
+/**
+ * Đảm bảo kết quả số hữu hạn, ném lỗi OVERFLOW nếu tràn số.
+ * @param {number} value
+ * @returns {number}
+ */
+const ensureFinite = (value) => {
+    if (!Number.isFinite(value)) {
+        throw new Error('OVERFLOW');
+    }
+    return value;
+};
 
 /**
  * Chuẩn hóa ký tự hiển thị thành ký tự toán học ASCII.
@@ -43,7 +56,25 @@ const tokenizeExpression = (expr) => {
                 throw new Error('SYNTAX_ERROR');
             }
 
-            tokens.push({ type: 'number', value: Number(numStr) });
+            if (index < expr.length && (expr[index] === 'e' || expr[index] === 'E')) {
+                numStr += expr[index];
+                index += 1;
+                if (index < expr.length && (expr[index] === '+' || expr[index] === '-')) {
+                    numStr += expr[index];
+                    index += 1;
+                }
+                let expDigits = 0;
+                while (index < expr.length && expr[index] >= '0' && expr[index] <= '9') {
+                    numStr += expr[index];
+                    index += 1;
+                    expDigits += 1;
+                }
+                if (expDigits === 0) {
+                    throw new Error('SYNTAX_ERROR');
+                }
+            }
+
+            tokens.push({ type: 'number', value: ensureFinite(Number(numStr)) });
             continue;
         }
 
@@ -68,6 +99,9 @@ const evaluateExpression = (raw) => {
     const normalized = normalizeExpression(raw);
     if (!normalized) {
         return 0;
+    }
+    if (normalized.length > MAX_EXPRESSION_LENGTH) {
+        throw new Error('SYNTAX_ERROR');
     }
 
     const tokens = tokenizeExpression(normalized);
@@ -131,17 +165,17 @@ const evaluateExpression = (raw) => {
             const op = consume().value;
             const right = parseUnary();
             if (op === '*') {
-                value *= right;
+                value = ensureFinite(value * right);
             } else if (op === '/') {
                 if (right === 0) {
                     throw new Error('DIV_ZERO');
                 }
-                value /= right;
+                value = ensureFinite(value / right);
             } else {
                 if (right === 0) {
                     throw new Error('DIV_ZERO');
                 }
-                value %= right;
+                value = ensureFinite(value % right);
             }
         }
         return value;
@@ -152,13 +186,13 @@ const evaluateExpression = (raw) => {
         while (peek() && (peek().value === '+' || peek().value === '-')) {
             const op = consume().value;
             const right = parseTerm();
-            value = op === '+' ? value + right : value - right;
+            value = ensureFinite(op === '+' ? value + right : value - right);
         }
         return value;
     };
 
-    const result = parseExpression();
-    if (pos !== tokens.length || !Number.isFinite(result)) {
+    const result = ensureFinite(parseExpression());
+    if (pos !== tokens.length) {
         throw new Error('SYNTAX_ERROR');
     }
     return result;
@@ -170,6 +204,7 @@ const evaluateExpression = (raw) => {
  * @returns {string}
  */
 const formatResult = (value) => {
+    ensureFinite(value);
     const cleaned = Object.is(value, -0) ? 0 : Number(value.toPrecision(12));
     return String(cleaned);
 };
@@ -248,13 +283,21 @@ const initCalculator = () => {
             nextResult = '0';
         }
 
+        if (currentExpression.length >= MAX_EXPRESSION_LENGTH) {
+            return;
+        }
+
         if (digit === '.') {
             const parts = currentExpression.split(/[+−×÷%()]/);
             const activeNumber = parts[parts.length - 1];
             if (activeNumber.includes('.')) {
                 return;
             }
-            currentExpression += activeNumber === '' ? '0.' : '.';
+            const addition = activeNumber === '' ? '0.' : '.';
+            if (currentExpression.length + addition.length > MAX_EXPRESSION_LENGTH) {
+                return;
+            }
+            currentExpression += addition;
         } else {
             currentExpression += digit;
         }
@@ -283,9 +326,12 @@ const initCalculator = () => {
         if (BINARY_OPERATORS.has(last) && op !== '−') {
             currentExpression = currentExpression.slice(0, -1) + op;
         } else {
+            if (currentExpression.length >= MAX_EXPRESSION_LENGTH) {
+                return;
+            }
             currentExpression += op;
         }
-        renderScreen(resultEl.textContent === 'Lỗi chia 0' || resultEl.textContent === 'Lỗi cú pháp' ? '0' : resultEl.textContent);
+        renderScreen(resultEl.textContent === 'Lỗi chia 0' || resultEl.textContent === 'Lỗi tràn số' || resultEl.textContent === 'Lỗi cú pháp' ? '0' : resultEl.textContent);
     };
 
     const handleParen = () => {
@@ -296,7 +342,11 @@ const initCalculator = () => {
             hasError = false;
             nextResult = '0';
         }
-        currentExpression += getNextParen(currentExpression);
+        const paren = getNextParen(currentExpression);
+        if (currentExpression.length + paren.length > MAX_EXPRESSION_LENGTH) {
+            return;
+        }
+        currentExpression += paren;
         renderScreen(nextResult);
     };
 
@@ -329,7 +379,12 @@ const initCalculator = () => {
             justEvaluated = true;
             hasError = false;
         } catch (err) {
-            const message = err.message === 'DIV_ZERO' ? 'Lỗi chia 0' : 'Lỗi cú pháp';
+            let message = 'Lỗi cú pháp';
+            if (err.message === 'DIV_ZERO') {
+                message = 'Lỗi chia 0';
+            } else if (err.message === 'OVERFLOW') {
+                message = 'Lỗi tràn số';
+            }
             renderScreen(message);
             justEvaluated = true;
             hasError = true;
