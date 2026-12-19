@@ -41,7 +41,7 @@ cd cse122-2551261056
 npm run serve
 ```
 
-Mở trực tiếp `exNN/index.html` hoặc truy cập `http://localhost:3000/exNN/` sau khi chạy `npm run serve`.
+Mở trực tiếp `exNN/index.html`, chạy `npm run serve` để xem cục bộ hoặc mở bản trực tuyến trên GitHub Pages (HTTPS) ở bảng trên.
 
 ## Author / Contact
 
@@ -56,7 +56,7 @@ Mở trực tiếp `exNN/index.html` hoặc truy cập `http://localhost:3000/ex
 - **Bài 12 (`ex12/index.html`):** Tờ lịch bloc (`#C62828`/`#1565C0`), kiểm tra ngày hợp lệ, tự cập nhật lời chào.
 - **Bài 13 (`ex13/index.html`):** Đồng hồ `hh:mm:ss` LED 7 thanh (`00.gif`–`09.gif`, `haicham.gif`), căn giây thực với `setInterval` và lời chào `!`.
 - **Bài 14 (`ex14/index.html`):** Trang “6 Kỳ quan thiên nhiên Việt Nam” render động 6 thẻ `<article class="the">` bằng JS ES6+ (`WONDERS`), tiêu đề `#2E7D32`/`#FFEB3B`, lưới 3 cột `.luoi-ky-quan`, ảnh `150px` viền đáy `#2E7D32`, preload hero và xử lý lỗi an toàn.
-- **Bài 15 (`ex15/index.html`):** Máy tính bỏ túi `#111827`, màn hình `#022c22`/`#4ade80`, lưới 4×5, parser toán học an toàn không dùng `eval`.
+- **Bài 15 (`ex15/index.html`):** Máy tính bỏ túi `#111827`, màn hình `#022c22`/`#4ade80`, lưới 4×5, parser toán học an toàn không dùng `eval`, chống tràn số (`MAX_EXPRESSION_LENGTH = 60`). **Phím tắt:** `0–9`, `.`, `+ - * / % ( )`, `Enter`/`=` tính, `Backspace` xóa 1 ký tự, `Esc`/`Delete`/`C` xóa sạch.
 
 <p>
   <img src="ex02/images/greatwall.jpg" alt="Bài 02" width="240">
@@ -68,4 +68,5 @@ Mở trực tiếp `exNN/index.html` hoặc truy cập `http://localhost:3000/ex
   <img src="ex08/images/traucau.jpg" alt="Bài 08" width="240">
   <img src="ex11/images/1-vinh-ha-long.jpg" alt="Bài 11" width="240">
   <img src="ex14/images/1-vinh-ha-long.jpg" alt="Bài 14" width="240">
+  <img src="assets/ex15-preview.png" alt="Bài 15" width="240">
 </p>
