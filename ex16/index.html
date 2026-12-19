@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6d28d9">
+    <meta name="description" content="Ứng dụng Quản lý danh sách việc cần làm (To-do List) cho phép thêm việc mới, đánh dấu hoàn thành, xoá và tự động đếm số việc chưa hoàn thành.">
+    <meta property="og:title" content="Danh sách việc cần làm">
+    <meta property="og:description" content="Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vukhanhminh1601-png.github.io/cse122-2551261056/ex16/">
+    <title>Danh sách việc cần làm</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main>
+        <article class="ung-dung" aria-labelledby="app-title">
+            <header>
+                <h1 id="app-title">Danh sách việc cần làm</h1>
+                <p id="app-subtitle">Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.</p>
+            </header>
+
+            <form class="thanh-nhap" id="todo-form" action="#" method="post" aria-labelledby="app-title" aria-describedby="app-subtitle">
+                <label for="todo-input" class="sr-only">Nhập công việc mới</label>
+                <input type="text" id="todo-input" name="task" placeholder="Hoàn thành bài tập Lập trình Web" maxlength="120" autocomplete="off" required aria-required="true">
+                <button type="submit" class="btn-add">Thêm</button>
+            </form>
+
+            <ul class="todo-list" id="todo-list" aria-label="Danh sách công việc"></ul>
+
+            <div class="chan-trang" id="todo-counter" role="status" aria-live="polite" aria-atomic="true">Còn 2 việc chưa hoàn thành</div>
+        </article>
+
+        <footer class="page-footer">Ứng dụng Quản lý danh sách việc cần làm (To-do List) — CSE122</footer>
+    </main>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
