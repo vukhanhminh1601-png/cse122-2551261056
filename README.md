@@ -41,7 +41,7 @@ cd cse122-2551261056
 npm run serve
 ```
 
-Mở trực tiếp `exNN/index.html`, chạy `npm run serve` để xem cục bộ hoặc mở bản trực tuyến trên GitHub Pages (HTTPS) ở bảng trên.
+Mở `exNN/index.html`, chạy `npm run serve`, hoặc xem bản HTTPS trên GitHub Pages ở bảng trên.
 
 ## Author / Contact
 
@@ -51,12 +51,12 @@ Mở trực tiếp `exNN/index.html`, chạy `npm run serve` để xem cục b�
 
 ## Demo & Preview
 
-- **Bài 10 (`ex10/index.html`):** Form liên hệ lưới 2 cột (`.dong-2-cot`), ARIA đầy đủ, Dark Mode.
-- **Bài 11 (`ex11/index.html`):** Thư viện 6 danh thắng bằng `<figure>`/`<figcaption>` trên nền tối `#0f172a`, lưới 3×2.
-- **Bài 12 (`ex12/index.html`):** Tờ lịch bloc (`#C62828`/`#1565C0`), kiểm tra ngày hợp lệ, tự cập nhật lời chào.
-- **Bài 13 (`ex13/index.html`):** Đồng hồ `hh:mm:ss` LED 7 thanh (`00.gif`–`09.gif`, `haicham.gif`), căn giây thực với `setInterval` và lời chào `!`.
-- **Bài 14 (`ex14/index.html`):** Trang “6 Kỳ quan thiên nhiên Việt Nam” render động 6 thẻ `<article class="the">` bằng JS ES6+ (`WONDERS`), tiêu đề `#2E7D32`/`#FFEB3B`, lưới 3 cột `.luoi-ky-quan`, ảnh `150px` viền đáy `#2E7D32`, preload hero và xử lý lỗi an toàn.
-- **Bài 15 (`ex15/index.html`):** Máy tính bỏ túi `#111827`, màn hình `#022c22`/`#4ade80`, lưới 4×5, parser toán học an toàn không dùng `eval`, chống tràn số (`MAX_EXPRESSION_LENGTH = 60`). **Phím tắt:** `0–9`, `.`, `+ - * / % ( )`, `Enter`/`=` tính, `Backspace` xóa 1 ký tự, `Esc`/`Delete`/`C` xóa sạch.
+- **Bài 10 (`ex10/index.html`):** Form liên hệ `.dong-2-cot`, ARIA, Dark Mode.
+- **Bài 11 (`ex11/index.html`):** Thư viện 6 ảnh `<figure>`/`<figcaption>`, nền `#0f172a`, lưới 3×2.
+- **Bài 12 (`ex12/index.html`):** Lịch bloc (`#C62828`/`#1565C0`), kiểm tra ngày, tự đổi lời chào.
+- **Bài 13 (`ex13/index.html`):** Đồng hồ LED `hh:mm:ss` (`00.gif`–`09.gif`, `haicham.gif`), `setInterval`, lời chào `!`.
+- **Bài 14 (`ex14/index.html`):** 6 Kỳ quan render động `<article class="the">` (`WONDERS`), `#2E7D32`/`#FFEB3B`, `.luoi-ky-quan`, preload hero.
+- **Bài 15 (`ex15/index.html`):** Máy tính `#111827`, `#022c22`/`#4ade80`, lưới 4×5, parser an toàn, chống tràn (`MAX_EXPRESSION_LENGTH = 60`). **Phím tắt:** `0–9 . + - * / % ( )`, `Enter`/`=` tính, `Backspace` xóa, `Esc`/`Delete`/`C` xóa sạch.
 
 <p>
   <img src="ex02/images/greatwall.jpg" alt="Bài 02" width="240">
